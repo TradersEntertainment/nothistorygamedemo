@@ -1,4 +1,8 @@
 {
+ "0.99.143": {
+  "tr": "Okçular nişan alırken yaya artık ok takılı: ok çeneden yayın önüne yatay uzanır, yay çene hizasına kalkar, çeken kolun dirseği geride. Gösterilen kâğıt ve mektup kolun tarafındaki kenarından tutulur, el ve bilek görünür (önceden kâğıt kolun önüne düşüp eli kopuk gösteriyordu). Kadri tadarken tahta kaşığı elinde tutar. 0.99.142 ayrı yayınlanmadı; onun değişiklikleri de bu sürümde.",
+  "en": "Archers now have an arrow nocked while aiming: the arrow runs level from the chin past the bow, the bow is raised to chin height and the drawing elbow sits back. A paper or letter being shown is held by its outer edge, so the hand and wrist stay visible (the paper used to cover the forearm and make the hand look detached). Kadri holds his wooden spoon in his hand while tasting. 0.99.142 was not released on its own; its changes are included here."
+ },
  "0.99.142": {
   "tr": "Gösterilen kâğıt ve eşyalar artık dik ve göğüs hizasında durur (0.99.141'de kâğıt tepsi gibi yatık görünüyordu). Tepsi gibi yassı eşyalar düz avuçta taşınır, parmaklar eşyanın içinden geçmez. Ateş dumanı açık gri ve gece parlamaz. Edirne'deki kazık ve çubuk demeti dik duruyor.",
   "en": "Papers and items being shown now stand upright at chest height (in 0.99.141 the paper lay flat like a tray). Flat items such as trays rest on an open palm, fingers no longer pass through them. Fire smoke is light grey and no longer glows at night. The stake and the bundle of rods in Edirne stand upright."
