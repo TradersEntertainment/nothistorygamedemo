@@ -1,4 +1,8 @@
 {
+ "0.99.142": {
+  "tr": "Gösterilen kâğıt ve eşyalar artık dik ve göğüs hizasında durur (0.99.141'de kâğıt tepsi gibi yatık görünüyordu). Tepsi gibi yassı eşyalar düz avuçta taşınır, parmaklar eşyanın içinden geçmez. Ateş dumanı açık gri ve gece parlamaz. Edirne'deki kazık ve çubuk demeti dik duruyor.",
+  "en": "Papers and items being shown now stand upright at chest height (in 0.99.141 the paper lay flat like a tray). Flat items such as trays rest on an open palm, fingers no longer pass through them. Fire smoke is light grey and no longer glows at night. The stake and the bundle of rods in Edirne stand upright."
+ },
  "0.99.141": {
   "tr": "Ordugâhlardaki atlar artık gerçek at modeli: eyer, koşum ve yular görünüyor (önceki sürümlerde kamp atları bembeyaz, kırık yüzeyli görünüyordu). Halil Paşa yeni modelle geldi (elleri artık doğal). Okçular kirişi gerçekten eliyle çeker: çeken el çene hizasında. Gösterilen kâğıt parmak uçlarıyla tutulur (avuçta yumruk değil), buhurdanın zinciri halka halka, kabı bronz. Ateş kıvılcımları küçülerek söner, duman yumuşak. Öküz arabaları, boyunduruk, kızak ve sürüler yenilendi; yatan deve kaldırıldı.",
   "en": "Horses in the camps are now real horse models with saddle, harness and bridle (they used to look bleached white with broken surfaces). Halil Pasha has a new model with natural hands. Archers really draw the string with their hand: the drawing hand sits at the chin. A sheet of paper being shown is held with the fingertips, the censer hangs from linked chains with a bronze bowl. Fire sparks shrink and fade, smoke is soft. Ox carts, yokes, sledges and herds were reworked; the broken lying camel was removed."
