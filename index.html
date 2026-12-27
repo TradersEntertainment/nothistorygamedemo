@@ -182,6 +182,14 @@ footer em{color:var(--ink)}
       <span data-en><b>Istanbul, 1453.</b> Uncle Hikmet's duct-taped time machine actually works. The only problem: he sent an insurance salesman.</span>
     </p>
     <div class="dl" id="download">
+    <!-- Büyük güncelleme (deneme sürümü): kurucu parçaları data/kurulum.json'dan indirir; normal sürüm olunca bu kutu kalkar -->
+    <div id="yeniSurum" style="max-width:640px;margin:22px auto 26px;padding:20px 22px;border:2px solid var(--gold);border-radius:16px;background:rgba(0,0,0,.45);text-align:left">
+      <div style="font:700 22px Fredoka,sans-serif;color:var(--gold)"><span data-tr>YENİ: Büyük güncelleme · 0.99.145</span><span data-en>NEW: Big update · 0.99.145</span></div>
+      <div data-tr><ul style="margin:10px 0 14px;padding-left:20px;line-height:1.5"><li>5.817 Türkçe söz yeniden seslendirildi</li><li>Açık dünya: göreve kendin gidiyorsun</li><li>Yeni Tolga, yeni Fatih, daha canlı insanlar</li><li>Zaman Bürosu'nda gizli bir kapı</li></ul></div>
+      <div data-en><ul style="margin:10px 0 14px;padding-left:20px;line-height:1.5"><li>5,817 Turkish lines re-voiced</li><li>Open world: you travel to your missions yourself</li><li>New Tolga, new Mehmed II, livelier people</li><li>A secret door in the Time Bureau</li></ul></div>
+      <div style="text-align:center"><a class="btn" href="https://github.com/TradersEntertainment/nothistorygamedemo/releases/download/v0.99.145/GercekTarihBuDegil-Setup-0.99.145.exe"><span data-tr>Son sürümü indir (Windows)</span><span data-en>Get the latest version (Windows)</span></a></div>
+      <div class="note" style="text-align:center;margin-top:12px"><span data-tr>Deneme sürümü. İndir, çalıştır; gerisi kendiliğinden olur (5,6 GB). Mac ve Linux için aşağıdaki önceki sürüm.</span><span data-en>Preview build. Download and run it; the rest is automatic (5.6 GB). For Mac and Linux, use the previous version below.</span></div>
+    </div>
       <a class="btn" id="mainBtn" href="https://github.com/TradersEntertainment/nothistorygamedemo/releases/latest">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16"/></svg>
         <span id="mainLabel"><span data-tr>Ücretsiz İndir</span><span data-en>Download Free</span></span>
@@ -575,7 +583,7 @@ Promise.all([
 ]).then(([notes, rels]) => {
   if (!rels.length) return;
   const os = detectOS();
-  const latest = rels[0], lv = (latest.tag_name || "").replace(/^v/, "");
+  const latest = rels.find(r => !r.prerelease) || rels[0], lv = (latest.tag_name || "").replace(/^v/, "");
   if (notes[lv]) {
     const el = document.getElementById("latestNote");
     el.innerHTML = `<span data-tr><b>v${lv} ile gelenler:</b> ${notes[lv].tr}</span><span data-en><b>New in v${lv}:</b> ${notes[lv].en}</span>`;
@@ -593,7 +601,7 @@ Promise.all([
     // Sürümün indirilmesi: dosyaların toplamı, her dosyanın ilk indirmesi (otomatik tarama) sayılmaz (üstteki sayaçla aynı)
     const dl = (rel.assets || []).reduce((t, a) => t + Math.max(0, (a.download_count || 0) - 1), 0);
     const dc = `<span class="vd">· <span data-tr>⬇ ${dl.toLocaleString("tr-TR")} kez indirildi</span><span data-en>⬇ downloaded ${dl.toLocaleString("en-US")} ${dl === 1 ? "time" : "times"}</span></span>`;
-    return `<div class="vrow"><div class="vt"><span class="vn">v${v}</span>${d}${dc}${sub}</div>`
+    return `<div class="vrow"><div class="vt"><span class="vn">${rel.prerelease ? rel.name : "v" + v}</span>${d}${dc}${sub}</div>`
       + `<a href="${href}"><span data-tr>İndir</span><span data-en>Download</span></a></div>`;
   });
   rows.push(`<div class="vrow"><div class="vt vs"><a style="background:none;padding:0;color:var(--gold)" href="https://github.com/${REPO}/releases"><span data-tr>Bütün sürümler →</span><span data-en>All releases →</span></a></div></div>`);

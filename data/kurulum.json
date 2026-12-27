@@ -1,0 +1,84 @@
+{
+ "surum": "0.99.145",
+ "ad": "0.99.145: Büyük güncelleme, 27 Aralık 2026 (Windows, deneme sürümü)",
+ "calistir": "GercekTarihBuDegil.exe",
+ "dosyalar": [
+  {
+   "ad": "GercekTarihBuDegil.exe",
+   "boy": 97520128,
+   "parcalar": [
+    {
+     "url": "https://github.com/TradersEntertainment/nothistorygamedemo/releases/download/v0.99.145/GercekTarihBuDegil.exe.00",
+     "boy": 97520128,
+     "sha256": "4ce66d3c2a0d24bff69bd47ebdb7814e68f8b2fc89cc12eb98e5bd15196e62db"
+    }
+   ]
+  },
+  {
+   "ad": "GercekTarihBuDegil.pck",
+   "boy": 5517781072,
+   "parcalar": [
+    {
+     "url": "https://github.com/TradersEntertainment/nothistorygamedemo/releases/download/v0.99.145/GercekTarihBuDegil.pck.00",
+     "boy": 500000000,
+     "sha256": "db55e055f9e880ffa795e33d4ad04617ceb29bd05826dfb711822e75320a53f2"
+    },
+    {
+     "url": "https://github.com/TradersEntertainment/nothistorygamedemo/releases/download/v0.99.145/GercekTarihBuDegil.pck.01",
+     "boy": 500000000,
+     "sha256": "07ea022e2781db64e04fe3360d5d50c13711b35f2846821f89d3a14b3d8a3524"
+    },
+    {
+     "url": "https://github.com/TradersEntertainment/nothistorygamedemo/releases/download/v0.99.145/GercekTarihBuDegil.pck.02",
+     "boy": 500000000,
+     "sha256": "70a87ecca0a362cb227515501c0390cd722148a050a884839a89349eb49bd3ad"
+    },
+    {
+     "url": "https://github.com/TradersEntertainment/nothistorygamedemo/releases/download/v0.99.145/GercekTarihBuDegil.pck.03",
+     "boy": 500000000,
+     "sha256": "bf5b27de30e540c6fef216d5bf2d86c08eb679eb5b471a08571f1b524aaa8df5"
+    },
+    {
+     "url": "https://github.com/TradersEntertainment/nothistorygamedemo/releases/download/v0.99.145/GercekTarihBuDegil.pck.04",
+     "boy": 500000000,
+     "sha256": "c755453fa06fb4b0ecbed3da8d17e68011b52b4b42271a8b79a73ddb40472067"
+    },
+    {
+     "url": "https://github.com/TradersEntertainment/nothistorygamedemo/releases/download/v0.99.145/GercekTarihBuDegil.pck.05",
+     "boy": 500000000,
+     "sha256": "02cfbf0a86348a38f922c97ffad231d08003b997d4277408239851f3dc900d7d"
+    },
+    {
+     "url": "https://github.com/TradersEntertainment/nothistorygamedemo/releases/download/v0.99.145/GercekTarihBuDegil.pck.06",
+     "boy": 500000000,
+     "sha256": "6bb91bf8b2b627c9d68527863407171a44a6e119a03ff9fc5278270be073fa28"
+    },
+    {
+     "url": "https://github.com/TradersEntertainment/nothistorygamedemo/releases/download/v0.99.145/GercekTarihBuDegil.pck.07",
+     "boy": 500000000,
+     "sha256": "4806b204b3ee1a9c6da9cb76ef7208bf1dc455104f61c2b2a141c2464a4fc944"
+    },
+    {
+     "url": "https://github.com/TradersEntertainment/nothistorygamedemo/releases/download/v0.99.145/GercekTarihBuDegil.pck.08",
+     "boy": 500000000,
+     "sha256": "aebf5f267a9ec67627a937bfebf6a6d2d6a8ac9410e864e9cdabbca7608bf81e"
+    },
+    {
+     "url": "https://github.com/TradersEntertainment/nothistorygamedemo/releases/download/v0.99.145/GercekTarihBuDegil.pck.09",
+     "boy": 500000000,
+     "sha256": "9e11b749c3709f02d1c122bf9ea02ddb49802c4d6a1aa949d42acde8745e8ed7"
+    },
+    {
+     "url": "https://github.com/TradersEntertainment/nothistorygamedemo/releases/download/v0.99.145/GercekTarihBuDegil.pck.10",
+     "boy": 500000000,
+     "sha256": "ead2b6eaacdd098a6b4070db66a07a6aeeecb5e7645fb9f5f9c1ac091a8d5b4d"
+    },
+    {
+     "url": "https://github.com/TradersEntertainment/nothistorygamedemo/releases/download/v0.99.145/GercekTarihBuDegil.pck.11",
+     "boy": 17781072,
+     "sha256": "1f06d94da8ef25c875dba55e9d362ae9d1fc28b92be2649b485e8d002aeef829"
+    }
+   ]
+  }
+ ]
+}

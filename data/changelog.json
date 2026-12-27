@@ -1,4 +1,8 @@
 {
+ "0.99.145": {
+  "tr": "Büyük güncelleme (Windows, deneme sürümü): 5.817 Türkçe söz yeniden seslendirildi, açık dünyada göreve kendin gidiyorsun, Tolga ve Fatih baştan yapıldı, insanlar daha canlı, Zaman Bürosu'nda gizli bir kapı var.",
+  "en": "Big update (Windows, preview build): 5,817 Turkish lines re-voiced, you travel to your missions yourself in an open world, Tolga and Mehmed II remade, livelier people, and a secret door in the Time Bureau."
+ },
  "0.99.144": {
   "tr": "Önemli düzeltme: indirilen oyunda beş bölüm (21, 28o, 32o, 36b ve 37o) 0.99.122'den beri açılmıyordu; artık açılıyor. Bu sürümde başka değişiklik yok.",
   "en": "Important fix: five chapters (21, 28o, 32o, 36b and 37o) had failed to open in the downloaded game since 0.99.122; they now open. Nothing else changes in this release."
