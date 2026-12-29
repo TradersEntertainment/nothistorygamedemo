@@ -1,4 +1,44 @@
 {
+ "0.99.147": {
+  "tr": "Deneme sürümü (Windows): Osmanlı ve Bizans temalı yeni kutular ve menüler; kutuların ve yazıların boyutu ayarlardan değişiyor; bölümler daha çabuk açılıyor, savaşlar daha akıcı; birçok görevin artık birden fazla yolu var; surdaki askerler sana karşılık veriyor; Osmanlı ezgili yeni savaş müziği.",
+  "en": "Preview build (Windows): new Ottoman and Byzantine themed boxes and menus; box and text size can be changed in the settings; chapters open faster and battles run smoother; many missions now have more than one way through; the soldiers on the walls fight back; new battle music with Ottoman melodies.",
+  "madde": {
+   "tr": [
+    "Osmanlı ve Bizans temalı yeni kutular ve menüler",
+    "Kutuların ve yazıların boyutu ayarlardan değişiyor",
+    "Bölümler daha çabuk açılıyor, savaşlar daha akıcı",
+    "Birçok görevin artık birden fazla yolu var",
+    "Surdaki askerler sana karşılık veriyor",
+    "Osmanlı ezgili yeni savaş müziği"
+   ],
+   "en": [
+    "New Ottoman and Byzantine themed boxes and menus",
+    "Box and text size can be changed in the settings",
+    "Chapters open faster and battles run smoother",
+    "Many missions now have more than one way through",
+    "The soldiers on the walls fight back",
+    "New battle music with Ottoman melodies"
+   ]
+  }
+ },
+ "0.99.146": {
+  "tr": "Deneme sürümü (Windows): bölümler daha çabuk açılıyor, savaşlar daha akıcı; birçok görevin artık birden fazla yolu var; surdaki askerler sana karşılık veriyor; Osmanlı ezgili yeni savaş müziği.",
+  "en": "Preview build (Windows): chapters open faster and battles run smoother; many missions now have more than one way through; the soldiers on the walls fight back; new battle music with Ottoman melodies.",
+  "madde": {
+   "tr": [
+    "Bölümler daha çabuk açılıyor, savaşlar daha akıcı",
+    "Birçok görevin artık birden fazla yolu var",
+    "Surdaki askerler sana karşılık veriyor",
+    "Osmanlı ezgili yeni savaş müziği"
+   ],
+   "en": [
+    "Chapters open faster and battles run smoother",
+    "Many missions now have more than one way through",
+    "The soldiers on the walls fight back",
+    "New battle music with Ottoman melodies"
+   ]
+  }
+ },
  "0.99.145": {
   "tr": "Büyük güncelleme (Windows, deneme sürümü): 5.817 Türkçe söz yeniden seslendirildi, açık dünyada göreve kendin gidiyorsun, Tolga ve Fatih baştan yapıldı, insanlar daha canlı, Zaman Bürosu'nda gizli bir kapı var.",
   "en": "Big update (Windows, preview build): 5,817 Turkish lines re-voiced, you travel to your missions yourself in an open world, Tolga and Mehmed II remade, livelier people, and a secret door in the Time Bureau."

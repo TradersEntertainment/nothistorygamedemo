@@ -184,10 +184,11 @@ footer em{color:var(--ink)}
     <div class="dl" id="download">
     <!-- Büyük güncelleme (deneme sürümü): kurucu parçaları data/kurulum.json'dan indirir; normal sürüm olunca bu kutu kalkar -->
     <div id="yeniSurum" style="max-width:640px;margin:22px auto 26px;padding:20px 22px;border:2px solid var(--gold);border-radius:16px;background:rgba(0,0,0,.45);text-align:left">
-      <div style="font:700 22px Fredoka,sans-serif;color:var(--gold)"><span data-tr>YENİ: Büyük güncelleme · 0.99.145</span><span data-en>NEW: Big update · 0.99.145</span></div>
-      <div data-tr><ul style="margin:10px 0 14px;padding-left:20px;line-height:1.5"><li>5.817 Türkçe söz yeniden seslendirildi</li><li>Açık dünya: göreve kendin gidiyorsun</li><li>Yeni Tolga, yeni Fatih, daha canlı insanlar</li><li>Zaman Bürosu'nda gizli bir kapı</li></ul></div>
-      <div data-en><ul style="margin:10px 0 14px;padding-left:20px;line-height:1.5"><li>5,817 Turkish lines re-voiced</li><li>Open world: you travel to your missions yourself</li><li>New Tolga, new Mehmed II, livelier people</li><li>A secret door in the Time Bureau</li></ul></div>
-      <div style="text-align:center"><a class="btn" href="https://github.com/TradersEntertainment/nothistorygamedemo/releases/download/v0.99.145/GercekTarihBuDegil-Setup-0.99.145.exe"><span data-tr>Son sürümü indir (Windows)</span><span data-en>Get the latest version (Windows)</span></a></div>
+      <div style="font:700 22px Fredoka,sans-serif;color:var(--gold)"><span data-tr>YENİ: <span id="yeniBasTr">0.99.146 · 29 Aralık 2026</span></span><span data-en>NEW: <span id="yeniBasEn">0.99.146 · 29 December 2026</span></span></div>
+      <div data-tr><ul style="margin:10px 0 14px;padding-left:20px;line-height:1.5" id="yeniTr"><li>Bölümler daha çabuk açılıyor, savaşlar daha akıcı</li><li>Birçok görevin artık birden fazla yolu var</li><li>Surdaki askerler sana karşılık veriyor</li><li>Osmanlı ezgili yeni savaş müziği</li></ul></div>
+      <div data-en><ul style="margin:10px 0 14px;padding-left:20px;line-height:1.5" id="yeniEn"><li>Chapters open faster and battles run smoother</li><li>Many missions now have more than one way through</li><li>The soldiers on the walls fight back</li><li>New battle music with Ottoman melodies</li></ul></div>
+      <div style="margin:0 0 16px;font-size:15px;opacity:.85"><span data-tr>Büyük güncelleme (0.99.145) de içinde: 5.817 söz yeniden seslendirildi, açık dünya, yeni Tolga ve Fatih, Zaman Bürosu'nda gizli bir kapı.</span><span data-en>Includes the big update (0.99.145): 5,817 re-voiced lines, open world, new Tolga and Mehmed II, a secret door in the Time Bureau.</span></div>
+      <div style="text-align:center"><a class="btn" id="yeniIndir" href="https://github.com/TradersEntertainment/nothistorygamedemo/releases/download/v0.99.146/GercekTarihBuDegil-Setup-0.99.146.exe"><span data-tr>Son sürümü indir (Windows)</span><span data-en>Get the latest version (Windows)</span></a></div>
       <div class="note" style="text-align:center;margin-top:12px"><span data-tr>Deneme sürümü. İndir, çalıştır; gerisi kendiliğinden olur (5,6 GB). Mac ve Linux için aşağıdaki önceki sürüm.</span><span data-en>Preview build. Download and run it; the rest is automatic (5.6 GB). For Mac and Linux, use the previous version below.</span></div>
     </div>
       <a class="btn" id="mainBtn" href="https://github.com/TradersEntertainment/nothistorygamedemo/releases/latest">
@@ -541,8 +542,23 @@ function bi(pair){ return `<span data-tr>${pair[0]}</span><span data-en>${pair[1
 const sayilir = a => !/\.\d\d$/.test(a.name);
 function mb(n){ return Math.round(n / 1048576) + " MB"; }
 
+// "YENİ" kutusu: en son çıkan kuruculu sürüm. Başlık, maddeler (data/changelog.json "madde") ve düğme aynı sürümden gelir; eski maddeler yeni sürümün altında kalmaz.
+function yeniKutu(rels, notes){
+  const kur = r => (r.assets || []).find(a => kind(a.name) === "setup");
+  const rel = rels.filter(r => r.published_at && kur(r)).sort((a, b) => a.published_at < b.published_at ? 1 : -1)[0];
+  if (!rel || !document.getElementById("yeniSurum")) return "";
+  const v = (rel.tag_name || "").replace(/^v/, ""), n = notes[v] || {}, m = n.madde || {};
+  [["Tr", "tr", "tr-TR"], ["En", "en", "en-GB"]].forEach(([ek, dil, loc]) => {
+    document.getElementById("yeniBas" + ek).textContent = v + " · " + new Date(rel.published_at).toLocaleDateString(loc, {day: "numeric", month: "long", year: "numeric"});
+    const ul = document.getElementById("yeni" + ek);
+    ul.replaceChildren(...(m[dil] || (n[dil] ? [n[dil]] : [rel.name || "v" + v])).map(x => { const li = document.createElement("li"); li.textContent = x; return li; }));
+  });
+  document.getElementById("yeniIndir").href = kur(rel).browser_download_url;
+  return v;
+}
+
 // En yeni sürümün tarihi (deneme sürümü de sayılır); eski tarih yenisinin üstüne yazmaz
-function guncel(iso){
+function guncel(iso, surum){
   if (!iso || guncel.son >= iso) return;
   guncel.son = iso;
   // Son güncelleme: tarih ve "bugün / dün / N gün önce"
@@ -552,8 +568,8 @@ function guncel(iso){
   const relTr = mins < 60 ? `${mins} dk önce` : hrs < 24 ? `${hrs} saat önce` : days === 1 ? "dün" : `${days} gün önce`;
   const relEn = mins < 60 ? `${mins} min ago` : hrs < 24 ? `${hrs} h ago` : days === 1 ? "yesterday" : `${days} days ago`;
   const el = document.getElementById("updated");
-  el.innerHTML = `<span data-tr>🛠️ Son güncelleme: <b>${d.toLocaleString("tr-TR", {day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit"})}</b> (${relTr})</span>`
-    + `<span data-en>🛠️ Last updated: <b>${d.toLocaleString("en-GB", {day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit"})}</b> (${relEn})</span>`;
+  el.innerHTML = `<span data-tr>🛠️ Son güncelleme: <b>${d.toLocaleString("tr-TR", {day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit"})}</b>${surum ? " · " + surum : ""} (${relTr})</span>`
+    + `<span data-en>🛠️ Last updated: <b>${d.toLocaleString("en-GB", {day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit"})}</b>${surum ? " · " + surum : ""} (${relEn})</span>`;
   el.hidden = false;
 }
 
@@ -575,7 +591,7 @@ fetch(`https://api.github.com/repos/${REPO}/releases/latest`)
     }
     const meta = [ver && `v${ver}`, pick && mb(pick.size)].filter(Boolean).join(" · ");
     if (meta) document.getElementById("meta").textContent = meta;
-    guncel(rel.published_at);
+    guncel(rel.published_at, ver);
     // Windows'ta son sürüm üstteki kutuda: eski sürüm ana düğme değil, küçük bağlantı olur
     const kutu = os === "win" && document.getElementById("yeniSurum");
     if (kutu) { btn.style.display = "none"; document.getElementById("meta").innerHTML = `<span data-tr>Önceki sürüm (v${ver}):</span><span data-en>Previous version (v${ver}):</span>`; }
@@ -593,9 +609,10 @@ Promise.all([
 ]).then(([notes, rels]) => {
   if (!rels.length) return;
   const os = detectOS();
-  rels.forEach(r => guncel(r.published_at));
+  rels.forEach(r => guncel(r.published_at, (r.tag_name || "").replace(/^v/, "")));
+  const kutudaki = yeniKutu(rels, notes);
   const latest = rels[0], lv = (latest.tag_name || "").replace(/^v/, "");
-  if (notes[lv]) {
+  if (notes[lv] && lv !== kutudaki) {      // kutuda yazan sürüm altta yinelenmez
     const el = document.getElementById("latestNote");
     el.innerHTML = `<span data-tr><b>v${lv} ile gelenler:</b> ${notes[lv].tr}</span><span data-en><b>New in v${lv}:</b> ${notes[lv].en}</span>`;
     el.hidden = false;
